@@ -365,9 +365,6 @@ test('connect to /', async (t) => {
 
 `@fastify/websocket` accept these options for [`ws`](https://github.com/websockets/ws/blob/master/doc/ws.md#new-websocketserveroptions-callback) :
 
-- `host` - The hostname where to bind the server.
-- `port` - The port where to bind the server.
-- `backlog` - The maximum length of the queue of pending connections.
 - `server` - A pre-created Node.js HTTP/S server.
 - `verifyClient` - A function that can be used to validate incoming connections.
 - `handleProtocols` - A function that can be used to handle the WebSocket subprotocols.
@@ -380,6 +377,8 @@ For more information, you can check [`ws` options documentation](https://github.
 _**NB** By default if you do not provide a `server` option `@fastify/websocket` will bind your websocket server instance to the scoped `fastify` instance._
 
 _**NB** The `path` option from `ws` should not be provided since the routing is handled by fastify itself_
+
+_**NB** The `port`, `host` and `backlog` options from `ws` are not supported, since the websocket server always runs in `noServer` mode and receives upgrades from the fastify server (or the `server` option). Passing `port` makes `ws` throw `One and only one of the "port", "server", or "noServer" options must be specified`_
 
 _**NB** The `noServer` option from `ws` should not be provided since the point of @fastify/websocket is to listen on the fastify server. If you want a custom server, you can use the `server` option, and if you want more control, you can use the `ws` library directly_
 
